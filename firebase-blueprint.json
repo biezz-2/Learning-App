@@ -1,0 +1,501 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Profil pelajar, target sesi harian, streak, dan ringkasan statistik kuis tanpa menyimpan email.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "timezone": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "dailyGoalSessions": {
+          "type": "integer"
+        },
+        "currentStreak": {
+          "type": "integer"
+        },
+        "longestStreak": {
+          "type": "integer"
+        },
+        "lastActiveDate": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^(\\d{4}-\\d{2}-\\d{2})?$"
+        },
+        "quizStats": {
+          "type": "object"
+        },
+        "schemaVersion": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "timezone",
+        "dailyGoalSessions",
+        "currentStreak",
+        "longestStreak",
+        "lastActiveDate",
+        "schemaVersion",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DailyActivity": {
+      "title": "DailyActivity",
+      "description": "Catatan sesi belajar harian pengguna berdasarkan zona waktu lokal.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "date": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "sessions": {
+          "type": "integer"
+        },
+        "readingSessions": {
+          "type": "integer"
+        },
+        "quizSessions": {
+          "type": "integer"
+        },
+        "flashcardSessions": {
+          "type": "integer"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "date",
+        "sessions",
+        "readingSessions",
+        "quizSessions",
+        "flashcardSessions",
+        "updatedAt"
+      ]
+    },
+    "LessonProgress": {
+      "title": "LessonProgress",
+      "description": "Status baca, penyelesaian bab, dan bookmark pengguna per bab kurikulum.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "lessonId": {
+          "type": "string",
+          "maxLength": 60,
+          "pattern": "^[a-z0-9\\-]{3,60}$"
+        },
+        "completed": {
+          "type": "boolean"
+        },
+        "bookmarked": {
+          "type": "boolean"
+        },
+        "readPercent": {
+          "type": "integer"
+        },
+        "lastAccessedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "lessonId",
+        "completed",
+        "bookmarked",
+        "readPercent",
+        "lastAccessedAt"
+      ]
+    },
+    "QuizAttempt": {
+      "title": "QuizAttempt",
+      "description": "Riwayat pengerjaan kuis, skor, topik lemah, dan daftar ID soal salah.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "attemptId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]{3,64}$"
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["practice", "tryout", "ai", "uploaded"]
+        },
+        "subjectId": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "chapterId": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "scorePercent": {
+          "type": "integer"
+        },
+        "correctCount": {
+          "type": "integer"
+        },
+        "totalCount": {
+          "type": "integer"
+        },
+        "durationSec": {
+          "type": "integer"
+        },
+        "weakTopicTags": {
+          "type": "array"
+        },
+        "wrongQuestionIds": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "attemptId",
+        "mode",
+        "subjectId",
+        "chapterId",
+        "scorePercent",
+        "correctCount",
+        "totalCount",
+        "durationSec",
+        "weakTopicTags",
+        "wrongQuestionIds",
+        "createdAt"
+      ]
+    },
+    "FlashcardMastery": {
+      "title": "FlashcardMastery",
+      "description": "Peta penguasaan flashcard per bab agar hemat pembacaan Firestore.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "chapterId": {
+          "type": "string",
+          "maxLength": 60,
+          "pattern": "^[a-z0-9\\-]{3,60}$"
+        },
+        "cards": {
+          "type": "object"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "chapterId",
+        "cards",
+        "updatedAt"
+      ]
+    },
+    "LessonNote": {
+      "title": "LessonNote",
+      "description": "Catatan pribadi singkat milik pengguna pada sebuah bab (maks 2000 karakter).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "lessonId": {
+          "type": "string",
+          "maxLength": 60,
+          "pattern": "^[a-z0-9\\-]{3,60}$"
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "lessonId",
+        "text",
+        "updatedAt"
+      ]
+    },
+    "AiQuiz": {
+      "title": "AiQuiz",
+      "description": "Riwayat soal latihan buatan Tutor AI beserta pelaporan soal.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "quizId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]{3,64}$"
+        },
+        "subjectId": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "chapterId": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "difficulty": {
+          "type": "string",
+          "enum": ["mudah", "sedang", "hots"]
+        },
+        "questions": {
+          "type": "array"
+        },
+        "flaggedQuestionIds": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "expireAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "quizId",
+        "subjectId",
+        "chapterId",
+        "difficulty",
+        "questions",
+        "flaggedQuestionIds",
+        "createdAt",
+        "expireAt"
+      ]
+    },
+    "UploadedQuiz": {
+      "title": "UploadedQuiz",
+      "description": "Paket soal latihan unggahan pengguna (dari foto soal, PDF, CSV, teks, atau LKS) yang disimpan untuk dikerjakan ulang.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "quizId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]{3,64}$"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "subjectId": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "sourceType": {
+          "type": "string",
+          "enum": ["image", "pdf", "csv", "text", "lks"]
+        },
+        "questions": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "quizId",
+        "title",
+        "subjectId",
+        "sourceType",
+        "questions",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LksMaterial": {
+      "title": "LksMaterial",
+      "description": "Materi hasil ekstraksi foto LKS/catatan yang dipecah menjadi potongan teks dan vektor embedding untuk RAG (tanpa menyimpan gambar mentah).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "materialId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]{3,64}$"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "subjectId": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 1500
+        },
+        "keyPoints": {
+          "type": "array"
+        },
+        "keyFormulas": {
+          "type": "array"
+        },
+        "pageCount": {
+          "type": "integer"
+        },
+        "chunks": {
+          "type": "array"
+        },
+        "embeddingModel": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "materialId",
+        "title",
+        "subjectId",
+        "summary",
+        "keyPoints",
+        "keyFormulas",
+        "pageCount",
+        "chunks",
+        "embeddingModel",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Dokumen profil pengguna, target sesi harian, streak, dan ringkasan kuis."
+    },
+    "/users/{userId}/dailyActivity/{dateKey}": {
+      "schema": {
+        "$ref": "#/entities/DailyActivity"
+      },
+      "description": "Aktivitas sesi belajar harian pengguna per YYYY-MM-DD."
+    },
+    "/users/{userId}/lessonProgress/{lessonId}": {
+      "schema": {
+        "$ref": "#/entities/LessonProgress"
+      },
+      "description": "Progres baca, status selesai, dan bookmark per bab."
+    },
+    "/users/{userId}/quizAttempts/{attemptId}": {
+      "schema": {
+        "$ref": "#/entities/QuizAttempt"
+      },
+      "description": "Riwayat pengerjaan kuis dan evaluasi topik lemah."
+    },
+    "/users/{userId}/flashcardMastery/{chapterId}": {
+      "schema": {
+        "$ref": "#/entities/FlashcardMastery"
+      },
+      "description": "Peta penguasaan flashcard per bab."
+    },
+    "/users/{userId}/notes/{lessonId}": {
+      "schema": {
+        "$ref": "#/entities/LessonNote"
+      },
+      "description": "Catatan pribadi pengguna per bab."
+    },
+    "/users/{userId}/aiQuizzes/{quizId}": {
+      "schema": {
+        "$ref": "#/entities/AiQuiz"
+      },
+      "description": "Kuis latihan buatan AI yang disimpan untuk riwayat & pelaporan soal."
+    },
+    "/users/{userId}/uploadedQuizzes/{quizId}": {
+      "schema": {
+        "$ref": "#/entities/UploadedQuiz"
+      },
+      "description": "Paket soal latihan unggahan pengguna untuk dikerjakan ulang di platform."
+    },
+    "/users/{userId}/lksMaterials/{materialId}": {
+      "schema": {
+        "$ref": "#/entities/LksMaterial"
+      },
+      "description": "Materi foto LKS yang telah diekstrak menjadi teks, ringkasan, dan vektor RAG."
+    }
+  }
+}

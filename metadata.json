@@ -1,0 +1,8 @@
+{
+  "name": "Learning Web",
+  "description": "Sebuah web yang dimana memberikan panduan belajar dengan mudah, lengkap dengan contoh soal, kuis, pemantapan materi, dan juga insight beserta materi bacaan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
