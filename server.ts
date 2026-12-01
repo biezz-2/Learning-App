@@ -22,6 +22,8 @@ const STATIC_MIME_TYPES: Record<string, string> = {
   '.woff2': 'font/woff2',
   '.woff': 'font/woff',
   '.ico': 'image/x-icon',
+  '.mp4': 'video/mp4',
+  '.webm': 'video/webm',
 };
 
 function resolvePortAndHost(): { port: number; host: string } {
@@ -109,11 +111,36 @@ async function startServer(): Promise<void> {
           const ext = path.extname(targetFile).toLowerCase();
           const contentType = STATIC_MIME_TYPES[ext] ?? 'application/octet-stream';
           const isHashedAsset = targetFile.includes(`${path.sep}assets${path.sep}`);
+          const cacheHeader = isHashedAsset
+            ? 'public, max-age=31536000, immutable'
+            : 'no-store, no-cache, must-revalidate';
+          const stat = fs.statSync(targetFile);
+          const rangeHeader = req.headers.range;
+
+          if (rangeHeader && (ext === '.mp4' || ext === '.webm')) {
+            const match = /^bytes=(\d*)-(\d*)$/.exec(rangeHeader);
+            if (match) {
+              const start = match[1] ? Number.parseInt(match[1], 10) : 0;
+              const end = match[2] ? Math.min(Number.parseInt(match[2], 10), stat.size - 1) : stat.size - 1;
+              if (start <= end && start < stat.size) {
+                res.writeHead(206, {
+                  'Content-Type': contentType,
+                  'Content-Range': `bytes ${start}-${end}/${stat.size}`,
+                  'Accept-Ranges': 'bytes',
+                  'Content-Length': String(end - start + 1),
+                  'Cache-Control': cacheHeader,
+                });
+                fs.createReadStream(targetFile, { start, end }).pipe(res);
+                return;
+              }
+            }
+          }
+
           res.writeHead(200, {
             'Content-Type': contentType,
-            'Cache-Control': isHashedAsset
-              ? 'public, max-age=31536000, immutable'
-              : 'no-store, no-cache, must-revalidate',
+            'Content-Length': String(stat.size),
+            'Accept-Ranges': 'bytes',
+            'Cache-Control': cacheHeader,
             ...(isHashedAsset ? {} : { Pragma: 'no-cache' }),
           });
           if (req.method === 'HEAD') {

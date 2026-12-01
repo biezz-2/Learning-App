@@ -1055,7 +1055,7 @@ export function QuizPage({
           <div className="space-y-4">
             <div>
               <p className="text-xs font-semibold tracking-wider text-[var(--success)] uppercase">
-                Latihan Terfokus · 10 Mapel (327 Soal Kurasi)
+                Latihan Terfokus · 12 Mapel (423 Soal Kurasi)
               </p>
               <h2 className="mt-1.5 font-display text-xl font-semibold text-[var(--foreground)] sm:text-2xl">
                 Kuis per Mapel atau Bab

@@ -162,6 +162,38 @@ export const SUBJECTS_META: SubjectMeta[] = [
       'sos-03-masyarakat-era-digital',
     ],
   },
+  {
+    id: 'biop',
+    name: 'Biologi Kelas XII (PSAS)',
+    shortName: 'Biologi XII',
+    track: 'psas',
+    tagline: 'Pertumbuhan tumbuhan, enzim & katabolisme, fotosintesis C3-C4-CAM, materi genetik & pembelahan sel',
+    description:
+      'Materi lengkap PSAS Biologi Kelas XII dengan 47 gambar diagram slide & 2 video lagu hafalan (Glikolisis & Siklus Krebs), 50 flashcard, dan 60 soal latihan.',
+    accentHex: '#15803D',
+    chapterIds: [
+      'biop-01-pertumbuhan-perkembangan',
+      'biop-02-enzim-katabolisme',
+      'biop-03-anabolisme-fotosintesis',
+      'biop-04-substansi-genetik',
+      'biop-05-pembelahan-sel',
+    ],
+  },
+  {
+    id: 'inf',
+    name: 'Informatika Kelas XII (PSAS)',
+    shortName: 'Informatika XII',
+    track: 'psas',
+    tagline: 'Arsitektur web, HTTP/HTTPS, HTML5 semantik, CSS Box Model & responsif, domain, hosting & keamanan',
+    description:
+      'Materi & 36 soal latihan PSAS Informatika Kelas XII Semester 1 mencakup konsep web, protokol & URL, HTML5, CSS (Cascade, Box Model, Flexbox/Grid, Media Queries), serta Domain, Hosting, DNS & keamanan klien.',
+    accentHex: '#4F46E5',
+    chapterIds: [
+      'inf-01-konsep-web-protokol',
+      'inf-02-html-css-responsif',
+      'inf-03-domain-hosting-keamanan',
+    ],
+  },
 ];
 
 export const SUBJECT_BY_ID: Record<string, SubjectMeta> = Object.fromEntries(

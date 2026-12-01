@@ -12,6 +12,8 @@ import { mtkwBundle } from '../src/content/subjects/mtkw.js';
 import { mtklBundle } from '../src/content/subjects/mtkl.js';
 import { paiBundle } from '../src/content/subjects/pai.js';
 import { sosBundle } from '../src/content/subjects/sos.js';
+import { biopBundle } from '../src/content/subjects/biop.js';
+import { infBundle } from '../src/content/subjects/inf.js';
 
 const BUNDLES: SubjectBundle[] = [
   matBundle,
@@ -24,6 +26,8 @@ const BUNDLES: SubjectBundle[] = [
   mtklBundle,
   paiBundle,
   sosBundle,
+  biopBundle,
+  infBundle,
 ];
 
 function extractInlineAndDisplayTex(text: string): string[] {

@@ -63,6 +63,16 @@ export async function loadSubjectBundle(subjectId: string): Promise<SubjectBundl
       bundle = mod.sosBundle;
       break;
     }
+    case 'biop': {
+      const mod = await import('./subjects/biop.js');
+      bundle = mod.biopBundle;
+      break;
+    }
+    case 'inf': {
+      const mod = await import('./subjects/inf.js');
+      bundle = mod.infBundle;
+      break;
+    }
     default:
       throw new Error(`Mata pelajaran tidak ditemukan: ${subjectId}`);
   }
@@ -123,6 +133,14 @@ export const CHAPTER_SUMMARIES_INDEX: Array<{
   { id: 'sos-01-globalisasi-perkembangan', subjectId: 'sos', track: 'psas', title: 'Globalisasi: Pengertian, Ciri, Perkembangan & Faktor Pendorong' },
   { id: 'sos-02-dampak-globalisasi', subjectId: 'sos', track: 'psas', title: 'Dampak Globalisasi di Bidang Ekonomi, Sosial Budaya, Politik & Lingkungan' },
   { id: 'sos-03-masyarakat-era-digital', subjectId: 'sos', track: 'psas', title: 'Kehidupan Masyarakat Digital, Peluang, Tantangan & Etika AI' },
+  { id: 'biop-01-pertumbuhan-perkembangan', subjectId: 'biop', track: 'psas', title: 'Pertumbuhan & Perkembangan Tumbuhan (Perkecambahan, Meristem & Hormon)' },
+  { id: 'biop-02-enzim-katabolisme', subjectId: 'biop', track: 'psas', title: 'Enzim & Katabolisme: Respirasi Aerob, Anaerob & Video Hafalan' },
+  { id: 'biop-03-anabolisme-fotosintesis', subjectId: 'biop', track: 'psas', title: 'Anabolisme: Fotosintesis (C3, C4, CAM) & Kemosintesis' },
+  { id: 'biop-04-substansi-genetik', subjectId: 'biop', track: 'psas', title: 'Substansi Materi Genetik (Kromosom, DNA, RNA) & Sintesis Protein' },
+  { id: 'biop-05-pembelahan-sel', subjectId: 'biop', track: 'psas', title: 'Pembelahan Sel (Amitosis, Mitosis, Meiosis) & Gametogenesis' },
+  { id: 'inf-01-konsep-web-protokol', subjectId: 'inf', track: 'psas', title: 'Konsep Dasar Website, Peran Browser, HTTP vs HTTPS & Struktur URL' },
+  { id: 'inf-02-html-css-responsif', subjectId: 'inf', track: 'psas', title: 'Struktur HTML5 Semantik, CSS Box Model & Tata Letak Responsif' },
+  { id: 'inf-03-domain-hosting-keamanan', subjectId: 'inf', track: 'psas', title: 'Nama Domain, Jenis Web Hosting, DNS & Praktik Keamanan Web' },
   { id: 'mat-01-aljabar-kontekstual', subjectId: 'mat', track: 'utbk', title: 'Aljabar & Fungsi dalam Konteks' },
   { id: 'mat-02-geometri-pengukuran', subjectId: 'mat', track: 'utbk', title: 'Geometri & Pengukuran' },
   { id: 'mat-03-statistika-peluang', subjectId: 'mat', track: 'utbk', title: 'Statistika & Peluang' },

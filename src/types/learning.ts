@@ -17,9 +17,17 @@ export interface SubjectMeta {
   chapterIds: string[];
 }
 
+export interface ChapterMediaItem {
+  type: 'image' | 'video';
+  src: string;
+  alt: string;
+  caption: string;
+}
+
 export interface ChapterSection {
   heading: string;
   body: string;
+  media?: ChapterMediaItem[];
 }
 
 export interface KeyFormula {

@@ -734,6 +734,325 @@ function renderDiagramSvg(diagramId: string): React.ReactNode {
         </svg>
       );
 
+    case 'biop-01-pertumbuhan':
+      return (
+        <svg viewBox="0 0 560 220" className="h-auto w-full" role="img" aria-label="Kurva Sigmoid pertumbuhan tumbuhan serta perbandingan perkecambahan epigeal dan hipogeal">
+          <rect x="0" y="0" width="560" height="220" rx="8" fill="#FFFFFF" />
+          {/* Kurva Sigmoid */}
+          <text x="145" y="26" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#15803D">Kurva Sigmoid Pertumbuhan</text>
+          <line x1="36" y1="184" x2="262" y2="184" stroke="#18181B" strokeWidth="1.4" />
+          <line x1="36" y1="42" x2="36" y2="184" stroke="#18181B" strokeWidth="1.4" />
+          <path d="M 42 180 C 80 178, 96 168, 126 112 C 154 62, 178 58, 224 58 C 240 58, 250 66, 258 84" fill="none" stroke="#15803D" strokeWidth="2.6" />
+          <text x="64" y="168" fontSize="9.5" fill="#57534E">Lag</text>
+          <text x="96" y="106" fontSize="9.5" fill="#15803D" fontWeight="700">Eksponensial</text>
+          <text x="182" y="50" fontSize="9.5" fill="#1D4ED8" fontWeight="700">Stasioner</text>
+          <text x="234" y="96" fontSize="9.5" fill="#B91C1C">Kematian</text>
+          <text x="148" y="202" textAnchor="middle" fontSize="10" fill="#57534E">Waktu → (diukur Auxanometer)</text>
+
+          {/* Pemisah */}
+          <line x1="286" y1="24" x2="286" y2="200" stroke="#E6E2D8" strokeWidth="1.2" strokeDasharray="4 3" />
+
+          {/* Epigeal vs Hipogeal */}
+          <text x="424" y="26" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#18181B">Tipe Perkecambahan</text>
+          <rect x="304" y="42" width="112" height="148" rx="8" fill="#ECFDF5" stroke="#15803D" strokeWidth="1.4" />
+          <text x="360" y="62" textAnchor="middle" fontSize="11" fontWeight="700" fill="#15803D">Epigeal</text>
+          <line x1="316" y1="128" x2="404" y2="128" stroke="#9A4307" strokeWidth="1.8" strokeDasharray="3 2" />
+          <ellipse cx="360" cy="94" rx="16" ry="9" fill="#86EFAC" stroke="#15803D" strokeWidth="1.4" />
+          <line x1="360" y1="103" x2="360" y2="148" stroke="#15803D" strokeWidth="2" />
+          <text x="360" y="144" textAnchor="middle" fontSize="9.5" fill="#57534E">Hipokotil memanjang</text>
+          <text x="360" y="160" textAnchor="middle" fontSize="9.5" fill="#18181B" fontWeight="600">Kotiledon di atas tanah</text>
+          <text x="360" y="176" textAnchor="middle" fontSize="9" fill="#57534E">(kacang hijau, jarak)</text>
+
+          <rect x="430" y="42" width="112" height="148" rx="8" fill="#FEF3C7" stroke="#B45309" strokeWidth="1.4" />
+          <text x="486" y="62" textAnchor="middle" fontSize="11" fontWeight="700" fill="#92400E">Hipogeal</text>
+          <line x1="442" y1="112" x2="530" y2="112" stroke="#9A4307" strokeWidth="1.8" strokeDasharray="3 2" />
+          <line x1="486" y1="80" x2="486" y2="128" stroke="#15803D" strokeWidth="2" />
+          <ellipse cx="486" cy="134" rx="16" ry="9" fill="#FDE68A" stroke="#B45309" strokeWidth="1.4" />
+          <text x="486" y="156" textAnchor="middle" fontSize="9.5" fill="#57534E">Epikotil memanjang</text>
+          <text x="486" y="170" textAnchor="middle" fontSize="9.5" fill="#18181B" fontWeight="600">Kotiledon di dalam tanah</text>
+          <text x="486" y="183" textAnchor="middle" fontSize="9" fill="#57534E">(jagung, kacang kapri)</text>
+        </svg>
+      );
+
+    case 'biop-02-katabolisme':
+      return (
+        <svg viewBox="0 0 560 220" className="h-auto w-full" role="img" aria-label="Peta 4 tahap respirasi sel aerob dari glikolisis hingga sistem transpor elektron menghasilkan 38 ATP">
+          <rect x="0" y="0" width="560" height="220" rx="8" fill="#FFFFFF" />
+          <text x="280" y="24" textAnchor="middle" fontSize="12" fontWeight="700" fill="#18181B">Peta 4 Tahap Respirasi Aerob (C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + 38 ATP)</text>
+
+          <rect x="16" y="42" width="118" height="122" rx="8" fill="#ECFDF5" stroke="#15803D" strokeWidth="1.5" />
+          <text x="75" y="62" textAnchor="middle" fontSize="11" fontWeight="700" fill="#15803D">1. Glikolisis</text>
+          <text x="75" y="79" textAnchor="middle" fontSize="9.5" fill="#57534E">Lokasi: Sitosol</text>
+          <text x="75" y="100" textAnchor="middle" fontSize="9.5" fill="#18181B">Glukosa (6C) →</text>
+          <text x="75" y="114" textAnchor="middle" fontSize="9.5" fontWeight="600" fill="#18181B">2 As. Piruvat (3C)</text>
+          <text x="75" y="135" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#15803D">2 ATP · 2 NADH</text>
+
+          <path d="M 136 102 L 152 102" stroke="#18181B" strokeWidth="1.8" />
+          <polygon points="150,97 158,102 150,107" fill="#18181B" />
+
+          <rect x="158" y="42" width="118" height="122" rx="8" fill="#FEF3C7" stroke="#B45309" strokeWidth="1.5" />
+          <text x="217" y="62" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#92400E">2. Dekarboksilasi</text>
+          <text x="217" y="79" textAnchor="middle" fontSize="9.5" fill="#57534E">Matriks Mitokondria</text>
+          <text x="217" y="100" textAnchor="middle" fontSize="9.5" fill="#18181B">2 Piruvat →</text>
+          <text x="217" y="114" textAnchor="middle" fontSize="9.5" fontWeight="600" fill="#18181B">2 Asetil KoA (2C)</text>
+          <text x="217" y="135" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#92400E">2 CO₂ · 2 NADH</text>
+
+          <path d="M 278 102 L 294 102" stroke="#18181B" strokeWidth="1.8" />
+          <polygon points="292,97 300,102 292,107" fill="#18181B" />
+
+          <rect x="300" y="42" width="118" height="122" rx="8" fill="#DBEAFE" stroke="#1D4ED8" strokeWidth="1.5" />
+          <text x="359" y="62" textAnchor="middle" fontSize="11" fontWeight="700" fill="#1D4ED8">3. Siklus Krebs</text>
+          <text x="359" y="79" textAnchor="middle" fontSize="9.5" fill="#57534E">Matriks Mitokondria</text>
+          <text x="359" y="100" textAnchor="middle" fontSize="9.5" fill="#18181B">Si-Iso-Ke-Su-Nat</text>
+          <text x="359" y="114" textAnchor="middle" fontSize="9.5" fill="#18181B">Fu-Ma-Ok (2 putaran)</text>
+          <text x="359" y="134" textAnchor="middle" fontSize="9.2" fontWeight="700" fill="#1D4ED8">4 CO₂ · 2 ATP</text>
+          <text x="359" y="148" textAnchor="middle" fontSize="9.2" fontWeight="700" fill="#1D4ED8">6 NADH · 2 FADH₂</text>
+
+          <path d="M 420 102 L 436 102" stroke="#18181B" strokeWidth="1.8" />
+          <polygon points="434,97 442,102 434,107" fill="#18181B" />
+
+          <rect x="442" y="42" width="104" height="122" rx="8" fill="#FCE7F3" stroke="#BE185D" strokeWidth="1.5" />
+          <text x="494" y="62" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#BE185D">4. Transpor e⁻</text>
+          <text x="494" y="79" textAnchor="middle" fontSize="9.5" fill="#57534E">Krista Mitokondria</text>
+          <text x="494" y="100" textAnchor="middle" fontSize="9.2" fill="#18181B">10 NADH → 30 ATP</text>
+          <text x="494" y="114" textAnchor="middle" fontSize="9.2" fill="#18181B">2 FADH₂ → 4 ATP</text>
+          <text x="494" y="135" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#BE185D">34 ATP + 6 H₂O</text>
+
+          <rect x="16" y="176" width="530" height="32" rx="6" fill="#F4F2EC" stroke="#E6E2D8" />
+          <text x="280" y="196" textAnchor="middle" fontSize="10.5" fill="#18181B">
+            Total Aerob: 38 ATP (prokariot) / 36 ATP (eukariot bersih) · Anaerob (Fermentasi Laktat/Alkohol): hanya 2 ATP di sitosol
+          </text>
+        </svg>
+      );
+
+    case 'biop-03-fotosintesis':
+      return (
+        <svg viewBox="0 0 560 220" className="h-auto w-full" role="img" aria-label="Diagram fotosintesis di kloroplas menghubungkan reaksi terang di tilakoid dan siklus Calvin di stroma">
+          <rect x="0" y="0" width="560" height="220" rx="8" fill="#FFFFFF" />
+          <rect x="20" y="18" width="520" height="184" rx="18" fill="#F0FDF4" stroke="#15803D" strokeWidth="2" />
+          <text x="280" y="38" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#15803D">Kloroplas — Reaksi Terang (Tilakoid) &amp; Reaksi Gelap (Stroma)</text>
+
+          {/* Reaksi Terang */}
+          <rect x="44" y="54" width="192" height="126" rx="10" fill="#DCFCE7" stroke="#15803D" strokeWidth="1.5" />
+          <text x="140" y="74" textAnchor="middle" fontSize="11" fontWeight="700" fill="#15803D">Reaksi Terang (Membran Tilakoid)</text>
+          <text x="140" y="94" textAnchor="middle" fontSize="10" fill="#18181B">Input: Cahaya + H₂O (Fotolisis)</text>
+          <text x="140" y="112" textAnchor="middle" fontSize="10" fill="#57534E">PS II (P680) → PS I (P700)</text>
+          <text x="140" y="130" textAnchor="middle" fontSize="10" fill="#57534E">Non-siklik: ATP + NADPH + O₂</text>
+          <text x="140" y="148" textAnchor="middle" fontSize="10" fill="#57534E">Siklik (PS I): ATP saja</text>
+          <text x="140" y="168" textAnchor="middle" fontSize="10" fontWeight="700" fill="#047857">Output Gas: O₂ dilepas</text>
+
+          {/* Panah ATP & NADPH */}
+          <path d="M 240 94 L 312 94" stroke="#B45309" strokeWidth="2" />
+          <polygon points="310,89 319,94 310,99" fill="#B45309" />
+          <text x="278" y="86" textAnchor="middle" fontSize="10" fontWeight="700" fill="#B45309">ATP &amp; NADPH</text>
+
+          <path d="M 318 142 L 246 142" stroke="#57534E" strokeWidth="1.6" strokeDasharray="4 3" />
+          <polygon points="248,137 239,142 248,147" fill="#57534E" />
+          <text x="278" y="158" textAnchor="middle" fontSize="9.5" fill="#57534E">ADP + NADP⁺</text>
+
+          {/* Reaksi Gelap */}
+          <rect x="322" y="54" width="194" height="126" rx="10" fill="#FEF3C7" stroke="#B45309" strokeWidth="1.5" />
+          <text x="419" y="74" textAnchor="middle" fontSize="11" fontWeight="700" fill="#92400E">Siklus Calvin (Stroma)</text>
+          <text x="419" y="94" textAnchor="middle" fontSize="10" fill="#18181B">1. Fiksasi: CO₂ + RuBP (RuBisCO)</text>
+          <text x="419" y="112" textAnchor="middle" fontSize="10" fill="#18181B">2. Reduksi: PGA → G3P (PGAL)</text>
+          <text x="419" y="130" textAnchor="middle" fontSize="10" fill="#18181B">3. Regenerasi: G3P → RuBP</text>
+          <text x="419" y="150" textAnchor="middle" fontSize="10" fontWeight="700" fill="#92400E">Output: 2 G3P → 1 Glukosa</text>
+          <text x="419" y="168" textAnchor="middle" fontSize="9.5" fill="#57534E">Adaptasi panas: C4 (spasial) · CAM (temporal)</text>
+        </svg>
+      );
+
+    case 'biop-04-sintesis-protein':
+      return (
+        <svg viewBox="0 0 560 215" className="h-auto w-full" role="img" aria-label="Alur dogma sentral sintesis protein dari DNA template di nukleus menjadi mRNA dan asam amino di ribosom">
+          <rect x="0" y="0" width="560" height="215" rx="8" fill="#FFFFFF" />
+          {/* Nukleus */}
+          <rect x="20" y="24" width="230" height="148" rx="12" fill="#EEF2FF" stroke="#4338CA" strokeWidth="1.6" />
+          <text x="135" y="44" textAnchor="middle" fontSize="11" fontWeight="700" fill="#4338CA">NUKLEUS (Transkripsi)</text>
+          <rect x="38" y="58" width="194" height="36" rx="6" fill="#FFFFFF" stroke="#4338CA" strokeWidth="1.2" />
+          <text x="135" y="74" textAnchor="middle" fontSize="10" fontWeight="700" fill="#18181B">DNA Template (Antisense 3&apos;→5&apos;)</text>
+          <text x="135" y="88" textAnchor="middle" fontSize="9.5" fill="#57534E">Contoh: T A C – G G C – A T T</text>
+          <path d="M 135 96 L 135 112" stroke="#4338CA" strokeWidth="1.8" />
+          <polygon points="130,110 135,118 140,110" fill="#4338CA" />
+          <rect x="38" y="120" width="194" height="38" rx="6" fill="#DBEAFE" stroke="#1D4ED8" strokeWidth="1.3" />
+          <text x="135" y="137" textAnchor="middle" fontSize="10" fontWeight="700" fill="#1D4ED8">mRNA / RNAd (Kodon 5&apos;→3&apos;)</text>
+          <text x="135" y="151" textAnchor="middle" fontSize="9.5" fill="#18181B">A U G – C C G – U A A (Stop)</text>
+
+          {/* Panah ke Sitoplasma */}
+          <path d="M 254 138 L 292 138" stroke="#18181B" strokeWidth="2" />
+          <polygon points="290,133 299,138 290,143" fill="#18181B" />
+          <text x="276" y="128" textAnchor="middle" fontSize="9" fill="#57534E">Pori inti</text>
+
+          {/* Ribosom */}
+          <rect x="302" y="24" width="238" height="148" rx="12" fill="#ECFDF5" stroke="#047857" strokeWidth="1.6" />
+          <text x="421" y="44" textAnchor="middle" fontSize="11" fontWeight="700" fill="#047857">SITOPLASMA / RIBOSOM (Translasi)</text>
+          <rect x="320" y="58" width="202" height="40" rx="6" fill="#FFFFFF" stroke="#047857" strokeWidth="1.2" />
+          <text x="421" y="75" textAnchor="middle" fontSize="10" fontWeight="700" fill="#18181B">tRNA / RNAt (Antikodon)</text>
+          <text x="421" y="90" textAnchor="middle" fontSize="9.5" fill="#57534E">U A C (bawa Metionin) · G G C (Prolin)</text>
+          <path d="M 421 100 L 421 116" stroke="#047857" strokeWidth="1.8" />
+          <polygon points="416,114 421,122 426,114" fill="#047857" />
+          <rect x="320" y="124" width="202" height="34" rx="6" fill="#D1FAE5" stroke="#047857" strokeWidth="1.3" />
+          <text x="421" y="145" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#047857">Rantai Polipeptida (Protein)</text>
+
+          <text x="280" y="196" textAnchor="middle" fontSize="10.5" fill="#57534E">
+            Aturan Kunci: Tabel kode genetik SELALU dibaca dari mRNA (Kodon), Start = AUG (Met), Stop = UAA · UAG · UGA
+          </text>
+        </svg>
+      );
+
+    case 'biop-05-pembelahan-sel':
+      return (
+        <svg viewBox="0 0 560 218" className="h-auto w-full" role="img" aria-label="Perbandingan siklus sel interfase dengan pembelahan mitosis dan meiosis serta gametogenesis">
+          <rect x="0" y="0" width="560" height="218" rx="8" fill="#FFFFFF" />
+          {/* Mitosis */}
+          <rect x="20" y="20" width="248" height="176" rx="10" fill="#EFF6FF" stroke="#1D4ED8" strokeWidth="1.6" />
+          <text x="144" y="42" textAnchor="middle" fontSize="12" fontWeight="700" fill="#1D4ED8">Mitosis (Sel Tubuh / Somatis)</text>
+          <circle cx="144" cy="76" r="18" fill="#FFFFFF" stroke="#1D4ED8" strokeWidth="1.8" />
+          <text x="144" y="80" textAnchor="middle" fontSize="11" fontWeight="700" fill="#18181B">2n</text>
+          <path d="M 134 94 L 98 124" stroke="#1D4ED8" strokeWidth="1.8" />
+          <path d="M 154 94 L 190 124" stroke="#1D4ED8" strokeWidth="1.8" />
+          <circle cx="92" cy="140" r="16" fill="#DBEAFE" stroke="#1D4ED8" strokeWidth="1.6" />
+          <text x="92" y="144" textAnchor="middle" fontSize="11" fontWeight="700" fill="#1D4ED8">2n</text>
+          <circle cx="196" cy="140" r="16" fill="#DBEAFE" stroke="#1D4ED8" strokeWidth="1.6" />
+          <text x="196" y="144" textAnchor="middle" fontSize="11" fontWeight="700" fill="#1D4ED8">2n</text>
+          <text x="144" y="176" textAnchor="middle" fontSize="10" fill="#57534E">1× pembelahan (PMAT) → 2 sel identik</text>
+          <text x="144" y="190" textAnchor="middle" fontSize="9.5" fill="#57534E">Pertumbuhan &amp; regenerasi jaringan</text>
+
+          {/* Meiosis */}
+          <rect x="292" y="20" width="248" height="176" rx="10" fill="#F0FDF4" stroke="#15803D" strokeWidth="1.6" />
+          <text x="416" y="42" textAnchor="middle" fontSize="12" fontWeight="700" fill="#15803D">Meiosis (Sel Kelamin / Gamet)</text>
+          <circle cx="416" cy="68" r="15" fill="#FFFFFF" stroke="#15803D" strokeWidth="1.8" />
+          <text x="416" y="72" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#18181B">2n</text>
+          <path d="M 406 82 L 366 102" stroke="#15803D" strokeWidth="1.6" />
+          <path d="M 426 82 L 466 102" stroke="#15803D" strokeWidth="1.6" />
+          <circle cx="362" cy="110" r="12" fill="#DCFCE7" stroke="#15803D" strokeWidth="1.4" />
+          <text x="362" y="114" textAnchor="middle" fontSize="10" fontWeight="700" fill="#15803D">n</text>
+          <circle cx="470" cy="110" r="12" fill="#DCFCE7" stroke="#15803D" strokeWidth="1.4" />
+          <text x="470" y="114" textAnchor="middle" fontSize="10" fontWeight="700" fill="#15803D">n</text>
+          <path d="M 355 121 L 332 138" stroke="#15803D" strokeWidth="1.4" />
+          <path d="M 369 121 L 392 138" stroke="#15803D" strokeWidth="1.4" />
+          <path d="M 463 121 L 440 138" stroke="#15803D" strokeWidth="1.4" />
+          <path d="M 477 121 L 500 138" stroke="#15803D" strokeWidth="1.4" />
+          <circle cx="328" cy="148" r="11" fill="#BBF7D0" stroke="#15803D" strokeWidth="1.4" />
+          <text x="328" y="152" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#15803D">n</text>
+          <circle cx="394" cy="148" r="11" fill="#BBF7D0" stroke="#15803D" strokeWidth="1.4" />
+          <text x="394" y="152" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#15803D">n</text>
+          <circle cx="438" cy="148" r="11" fill="#BBF7D0" stroke="#15803D" strokeWidth="1.4" />
+          <text x="438" y="152" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#15803D">n</text>
+          <circle cx="504" cy="148" r="11" fill="#BBF7D0" stroke="#15803D" strokeWidth="1.4" />
+          <text x="504" y="152" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#15803D">n</text>
+          <text x="416" y="176" textAnchor="middle" fontSize="10" fill="#57534E">Profase I: Le–Zi–Pa–Di–Di (pindah silang)</text>
+          <text x="416" y="190" textAnchor="middle" fontSize="9.5" fill="#57534E">Sperma: 4 fungsional · Ovum: 1 ovum + 3 polar</text>
+        </svg>
+      );
+
+    case 'inf-01-arsitektur-web':
+      return (
+        <svg viewBox="0 0 560 215" className="h-auto w-full" role="img" aria-label="Arsitektur permintaan dan respons HTTP atau HTTPS antara Web Browser dan Web Server serta anatomi URL">
+          <rect x="0" y="0" width="560" height="215" rx="8" fill="#FFFFFF" />
+          {/* Browser */}
+          <rect x="24" y="28" width="144" height="96" rx="10" fill="#EEF2FF" stroke="#4F46E5" strokeWidth="1.8" />
+          <text x="96" y="54" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#4F46E5">Web Browser (Klien)</text>
+          <text x="96" y="74" textAnchor="middle" fontSize="9.8" fill="#18181B">Kirim Request URL</text>
+          <text x="96" y="90" textAnchor="middle" fontSize="9.8" fill="#57534E">Render HTML + CSS + JS</text>
+          <text x="96" y="106" textAnchor="middle" fontSize="9.8" fill="#57534E">Cache &amp; Cookies</text>
+
+          {/* Panah Request/Response */}
+          <path d="M 174 58 L 380 58" stroke="#047857" strokeWidth="2.2" />
+          <polygon points="378,53 388,58 378,63" fill="#047857" />
+          <text x="280" y="48" textAnchor="middle" fontSize="10" fontWeight="700" fill="#047857">HTTP / HTTPS Request (Enkripsi SSL/TLS)</text>
+
+          <path d="M 386 96 L 180 96" stroke="#1D4ED8" strokeWidth="2.2" />
+          <polygon points="182,91 172,96 182,101" fill="#1D4ED8" />
+          <text x="280" y="114" textAnchor="middle" fontSize="10" fontWeight="700" fill="#1D4ED8">Response: HTML, CSS, JS, Gambar / JSON</text>
+
+          {/* Server */}
+          <rect x="392" y="28" width="144" height="96" rx="10" fill="#ECFDF5" stroke="#047857" strokeWidth="1.8" />
+          <text x="464" y="54" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#047857">Web Server</text>
+          <text x="464" y="74" textAnchor="middle" fontSize="9.8" fill="#18181B">Statis: file HTML tetap</text>
+          <text x="464" y="90" textAnchor="middle" fontSize="9.8" fill="#57534E">Dinamis: olah Database</text>
+          <text x="464" y="106" textAnchor="middle" fontSize="9.8" fill="#57534E">Kirim kode status 200/404</text>
+
+          {/* Anatomi URL */}
+          <rect x="24" y="142" width="512" height="54" rx="8" fill="#F4F2EC" stroke="#E6E2D8" />
+          <text x="280" y="162" textAnchor="middle" fontSize="11" fontWeight="700" fill="#18181B">
+            https://  ·  sekolah.sch.id  ·  /materi/web.html  ·  ?bab=1  ·  #url
+          </text>
+          <text x="280" y="182" textAnchor="middle" fontSize="9.8" fill="#57534E">
+            Protokol · Nama Domain · Path Halaman · Query String · Fragmen (Anchor)
+          </text>
+        </svg>
+      );
+
+    case 'inf-02-css-box-model':
+      return (
+        <svg viewBox="0 0 560 220" className="h-auto w-full" role="img" aria-label="Diagram CSS Box Model yang memperlihatkan lapisan margin, border, padding, dan content beserta layout semantik HTML5">
+          <rect x="0" y="0" width="560" height="220" rx="8" fill="#FFFFFF" />
+          {/* Box Model */}
+          <text x="152" y="22" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#4F46E5">CSS Box Model</text>
+          <rect x="24" y="32" width="256" height="170" rx="8" fill="#FEF3C7" stroke="#B45309" strokeWidth="1.5" strokeDasharray="5 3" />
+          <text x="36" y="48" fontSize="10" fontWeight="700" fill="#92400E">Margin (jarak luar)</text>
+          <rect x="48" y="56" width="208" height="128" rx="6" fill="#E0E7FF" stroke="#4F46E5" strokeWidth="2.4" />
+          <text x="60" y="72" fontSize="10" fontWeight="700" fill="#4338CA">Border (garis tepi)</text>
+          <rect x="72" y="80" width="160" height="84" rx="5" fill="#DCFCE7" stroke="#15803D" strokeWidth="1.4" />
+          <text x="84" y="96" fontSize="10" fontWeight="700" fill="#15803D">Padding (ruang dalam)</text>
+          <rect x="96" y="106" width="112" height="40" rx="4" fill="#FFFFFF" stroke="#18181B" strokeWidth="1.3" />
+          <text x="152" y="130" textAnchor="middle" fontSize="11" fontWeight="700" fill="#18181B">Content (Teks/Img)</text>
+
+          {/* HTML5 Semantik */}
+          <text x="424" y="22" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#18181B">Kerangka Semantik HTML5</text>
+          <rect x="312" y="32" width="224" height="28" rx="5" fill="#DBEAFE" stroke="#1D4ED8" strokeWidth="1.3" />
+          <text x="424" y="50" textAnchor="middle" fontSize="10" fontWeight="700" fill="#1D4ED8">&lt;header&gt; &amp; &lt;nav&gt;</text>
+
+          <rect x="312" y="66" width="144" height="96" rx="5" fill="#ECFDF5" stroke="#047857" strokeWidth="1.3" />
+          <text x="384" y="84" textAnchor="middle" fontSize="10" fontWeight="700" fill="#047857">&lt;main&gt;</text>
+          <rect x="322" y="92" width="124" height="28" rx="4" fill="#FFFFFF" stroke="#047857" strokeWidth="1" />
+          <text x="384" y="110" textAnchor="middle" fontSize="9.5" fill="#18181B">&lt;section&gt;</text>
+          <rect x="322" y="126" width="124" height="28" rx="4" fill="#FFFFFF" stroke="#047857" strokeWidth="1" />
+          <text x="384" y="144" textAnchor="middle" fontSize="9.5" fill="#18181B">&lt;article&gt;</text>
+
+          <rect x="464" y="66" width="72" height="96" rx="5" fill="#FEF3C7" stroke="#B45309" strokeWidth="1.3" />
+          <text x="500" y="118" textAnchor="middle" fontSize="10" fontWeight="700" fill="#92400E">&lt;aside&gt;</text>
+
+          <rect x="312" y="168" width="224" height="34" rx="5" fill="#F4F2EC" stroke="#57534E" strokeWidth="1.3" />
+          <text x="424" y="189" textAnchor="middle" fontSize="10" fontWeight="700" fill="#18181B">&lt;footer&gt; (Hak cipta &amp; kontak)</text>
+        </svg>
+      );
+
+    case 'inf-03-domain-hosting-dns':
+      return (
+        <svg viewBox="0 0 560 218" className="h-auto w-full" role="img" aria-label="Alur resolusi DNS menghubungkan nama domain ke alamat IP server web hosting beserta lima jenis layanan hosting">
+          <rect x="0" y="0" width="560" height="218" rx="8" fill="#FFFFFF" />
+          {/* Alur DNS */}
+          <rect x="20" y="22" width="136" height="68" rx="8" fill="#EEF2FF" stroke="#4F46E5" strokeWidth="1.6" />
+          <text x="88" y="46" textAnchor="middle" fontSize="11" fontWeight="700" fill="#4F46E5">Nama Domain</text>
+          <text x="88" y="64" textAnchor="middle" fontSize="10" fill="#18181B">namasekolah.sch.id</text>
+          <text x="88" y="80" textAnchor="middle" fontSize="9" fill="#57534E">(Alamat yang diingat)</text>
+
+          <path d="M 160 56 L 198 56" stroke="#18181B" strokeWidth="1.8" />
+          <polygon points="196,51 204,56 196,61" fill="#18181B" />
+
+          <rect x="208" y="22" width="144" height="68" rx="8" fill="#FEF3C7" stroke="#B45309" strokeWidth="1.6" />
+          <text x="280" y="46" textAnchor="middle" fontSize="11" fontWeight="700" fill="#92400E">DNS &amp; Nameserver</text>
+          <text x="280" y="64" textAnchor="middle" fontSize="10" fill="#18181B">Terjemah → IP Address</text>
+          <text x="280" y="80" textAnchor="middle" fontSize="9" fill="#57534E">(Propagasi DNS global)</text>
+
+          <path d="M 356 56 L 394 56" stroke="#18181B" strokeWidth="1.8" />
+          <polygon points="392,51 400,56 392,61" fill="#18181B" />
+
+          <rect x="404" y="22" width="136" height="68" rx="8" fill="#ECFDF5" stroke="#047857" strokeWidth="1.6" />
+          <text x="472" y="46" textAnchor="middle" fontSize="11" fontWeight="700" fill="#047857">Web Hosting</text>
+          <text x="472" y="64" textAnchor="middle" fontSize="10" fill="#18181B">Simpan file &amp; DB</text>
+          <text x="472" y="80" textAnchor="middle" fontSize="9" fill="#57534E">(Storage · Bandwidth · Uptime)</text>
+
+          {/* 5 Jenis Hosting */}
+          <rect x="20" y="108" width="520" height="90" rx="8" fill="#F4F2EC" stroke="#E6E2D8" />
+          <text x="280" y="128" textAnchor="middle" fontSize="11" fontWeight="700" fill="#18181B">5 Jenis Hosting &amp; Pilihan Tepat</text>
+          <text x="280" y="148" textAnchor="middle" fontSize="10" fill="#57534E">Shared (hemat, berbagi resource) · VPS (virtual terisolasi) · Dedicated (1 server penuh)</text>
+          <text x="280" y="166" textAnchor="middle" fontSize="10" fill="#57534E">Cloud (multi-server, auto-scaling trafik lonjakan) · Hosting Statis (file HTML/CSS/JS, index.html)</text>
+          <text x="280" y="186" textAnchor="middle" fontSize="10" fontWeight="700" fill="#B91C1C">Keamanan Klien: Jangan pernah simpan password/rahasia di HTML/CSS (tetap terbaca via Inspect!)</text>
+        </svg>
+      );
+
     case 'bio-03-punnett-mendel':
     default:
       return (

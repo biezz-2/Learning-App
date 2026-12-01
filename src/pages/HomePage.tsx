@@ -335,10 +335,10 @@ export function HomePage({
               Target Terdekat · Persiapan Ulangan Hari Senin
             </p>
             <h2 className="mt-0.5 font-display text-2xl font-semibold text-[var(--foreground)]">
-              Persiapan PSAS Kelas XII (Mat. Wajib, Matlan, PAI &amp; Sosiologi)
+              Persiapan PSAS Kelas XII (6 Mapel Lengkap)
             </h2>
             <p className="mt-1 text-sm text-[var(--muted)]">
-              Lengkap sesuai kisi-kisi PSAS: Irisan Kerucut, Turunan &amp; Limit (+ UH Hal. 70–71), Peluang &amp; Anuitas, Faraid, serta Globalisasi &amp; Teori Sistem Dunia Wallerstein
+              Sesuai kisi-kisi PSAS: Mat. Wajib, Mat. Lanjutan (+ UH Hal. 70–71), PAI, Sosiologi, Biologi XII (47 gambar diagram + 2 video hafalan), &amp; Informatika XII
             </p>
           </div>
           <button
@@ -347,7 +347,7 @@ export function HomePage({
             className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--primary)] hover:underline"
           >
             <Layers className="h-4 w-4" aria-hidden="true" />
-            Flashcard PSAS (110 Kartu) →
+            Flashcard PSAS ({psasSubjects.reduce((sum, s) => sum + s.chapterIds.length * 10, 0)} Kartu) →
           </button>
         </div>
 
@@ -363,7 +363,11 @@ export function HomePage({
                   ? '3 bab · 36 soal'
                   : subject.id === 'pai'
                     ? '2 bab · 35 soal'
-                    : '3 bab · 42 soal';
+                    : subject.id === 'sos'
+                      ? '3 bab · 42 soal'
+                      : subject.id === 'biop'
+                        ? '5 bab · 60 soal · 47 gambar + 2 video'
+                        : '3 bab · 36 soal';
             return (
               <article
                 key={subject.id}

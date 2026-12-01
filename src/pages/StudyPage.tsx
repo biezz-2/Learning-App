@@ -10,14 +10,17 @@ import {
   ClipboardCheck,
   Layers,
   Lightbulb,
+  PlayCircle,
   RotateCcw,
   Save,
   Sparkles,
+  X,
+  ZoomIn,
 } from 'lucide-react';
 import { useLearning } from '../context/LearningContext.js';
 import { ALL_MVP_CHAPTER_IDS, SUBJECT_BY_ID, SUBJECTS_META } from '../config/examConfig.js';
 import { CHAPTER_SUMMARIES_INDEX, loadChapterById } from '../content/index.js';
-import type { Chapter, UploadedQuizRecord, WorkedExample } from '../types/learning.js';
+import type { Chapter, ChapterMediaItem, UploadedQuizRecord, WorkedExample } from '../types/learning.js';
 import { FormulaBlock, MathText } from '../components/MathText.js';
 import { ConceptDiagram } from '../components/ConceptDiagrams.js';
 import { LksRagPanel } from '../components/LksRagPanel.js';
@@ -164,6 +167,16 @@ export function StudyPage({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [noteDraft, setNoteDraft] = useState('');
   const [noteStatus, setNoteStatus] = useState<'idle' | 'saving' | 'saved'>('idle');
+  const [zoomedImage, setZoomedImage] = useState<ChapterMediaItem | null>(null);
+
+  useEffect(() => {
+    if (!zoomedImage) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setZoomedImage(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [zoomedImage]);
 
   useEffect(() => {
     if (!modeIntent) return;
@@ -522,19 +535,84 @@ export function StudyPage({
 
               {/* Reading Sections */}
               <div className="space-y-7 sm:space-y-8">
-                {chapter.sections.map((sec, idx) => (
-                  <section key={idx} className="min-w-0 space-y-3">
-                    <h2 className="font-display text-xl font-semibold text-[var(--foreground)] sm:text-2xl">
-                      {sec.heading}
-                    </h2>
-                    <div className="min-w-0 text-[15px] leading-[1.75] text-[var(--foreground)] sm:text-[16px]">
-                      <MathText content={sec.body} />
-                    </div>
-                    {idx === 0 && (
-                      <ConceptDiagram diagramId={chapter.diagramId} caption={chapter.diagramCaption} />
-                    )}
-                  </section>
-                ))}
+                {chapter.sections.map((sec, idx) => {
+                  const mediaImages = (sec.media ?? []).filter((m) => m.type === 'image');
+                  const mediaVideos = (sec.media ?? []).filter((m) => m.type === 'video');
+                  return (
+                    <section key={idx} className="min-w-0 space-y-3">
+                      <h2 className="font-display text-xl font-semibold text-[var(--foreground)] sm:text-2xl">
+                        {sec.heading}
+                      </h2>
+                      <div className="min-w-0 text-[15px] leading-[1.75] text-[var(--foreground)] sm:text-[16px]">
+                        <MathText content={sec.body} />
+                      </div>
+                      {mediaImages.length > 0 && (
+                        <div
+                          className={`grid gap-3 pt-1 ${
+                            mediaImages.length === 1 ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-2'
+                          }`}
+                        >
+                          {mediaImages.map((img, mIdx) => (
+                            <figure
+                              key={mIdx}
+                              className="overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)] p-2.5 sm:p-3"
+                            >
+                              <button
+                                type="button"
+                                onClick={() => setZoomedImage(img)}
+                                className="group relative block w-full overflow-hidden rounded-lg border border-[var(--border)] bg-white text-left focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
+                                aria-label={`Perbesar gambar: ${img.alt}`}
+                              >
+                                <img
+                                  src={img.src}
+                                  alt={img.alt}
+                                  loading="lazy"
+                                  className="mx-auto max-h-[340px] w-full bg-white object-contain transition-transform duration-200 group-hover:scale-[1.01]"
+                                />
+                                <span className="pointer-events-none absolute right-2 bottom-2 inline-flex items-center gap-1 rounded-md bg-[var(--foreground)]/80 px-2 py-1 text-[11px] font-medium text-white backdrop-blur-xs">
+                                  <ZoomIn className="h-3 w-3" aria-hidden="true" />
+                                  Perbesar
+                                </span>
+                              </button>
+                              <figcaption className="mt-2 text-xs leading-relaxed text-[var(--muted)]">
+                                {img.caption}
+                              </figcaption>
+                            </figure>
+                          ))}
+                        </div>
+                      )}
+                      {mediaVideos.length > 0 && (
+                        <div className="space-y-3 pt-1">
+                          {mediaVideos.map((vid, vIdx) => (
+                            <figure
+                              key={vIdx}
+                              className="mx-auto max-w-md overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3 sm:p-4"
+                            >
+                              <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-[var(--primary)]">
+                                <PlayCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                                <span>Video Hafalan Materi</span>
+                              </div>
+                              <video
+                                src={vid.src}
+                                controls
+                                playsInline
+                                preload="metadata"
+                                aria-label={vid.alt}
+                                className="max-h-[460px] w-full rounded-lg bg-black"
+                              />
+                              <figcaption className="mt-2.5 text-xs leading-relaxed text-[var(--muted)]">
+                                {vid.caption}
+                              </figcaption>
+                            </figure>
+                          ))}
+                        </div>
+                      )}
+                      {idx === 0 && (
+                        <ConceptDiagram diagramId={chapter.diagramId} caption={chapter.diagramCaption} />
+                      )}
+                    </section>
+                  );
+                })}
               </div>
 
               {/* Key Formulas */}
@@ -674,6 +752,43 @@ export function StudyPage({
         </div>
       </div>
         </>
+      )}
+
+      {/* Image Lightbox Modal */}
+      {zoomedImage && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={zoomedImage.alt}
+          onClick={() => setZoomedImage(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 backdrop-blur-xs sm:p-6"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative flex max-h-[92dvh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-2xl"
+          >
+            <div className="flex items-center justify-between gap-3 border-b border-[var(--border)] px-4 py-3">
+              <p className="line-clamp-2 text-xs font-medium text-[var(--foreground)] sm:text-sm">
+                {zoomedImage.caption}
+              </p>
+              <button
+                type="button"
+                onClick={() => setZoomedImage(null)}
+                aria-label="Tutup tampilan gambar"
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--foreground)] hover:bg-[var(--border)]/60"
+              >
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+            <div className="flex-1 overflow-auto bg-white p-2 sm:p-4">
+              <img
+                src={zoomedImage.src}
+                alt={zoomedImage.alt}
+                className="mx-auto max-h-[78dvh] w-auto max-w-full object-contain"
+              />
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );
